@@ -1,0 +1,73 @@
+{
+  "name": "Fiori Blue",
+  "dataColors": ["#0070F2", "#89D1FF", "#0040B0", "#F5B04D", "#7858FF", "#1B90FF", "#E76500", "#256F3A", "#D20A0A", "#5D36FF"],
+  "background": "#FFFFFF",
+  "foreground": "#1D2D3E",
+  "tableAccent": "#0070F2",
+  "good": "#256F3A",
+  "neutral": "#E76500",
+  "bad": "#D20A0A",
+  "maximum": "#0040B0",
+  "center": "#89D1FF",
+  "minimum": "#EBF8FF",
+  "textClasses": {
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#0070F2" },
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1D2D3E" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1D2D3E" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#556B82" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E5E5E5" } }, "radius": 12 }],
+        "dropShadow": [{ "show": true, "color": { "solid": { "color": "#22354A" } }, "position": "Outer", "preset": "Custom", "shadowSpread": 0, "shadowBlur": 10, "angle": 90, "shadowDistance": 2, "transparency": 88 }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#1D2D3E" } }, "fontSize": 12, "fontFamily": "Segoe UI Semibold", "alignment": "left" }],
+        "padding": [{ "top": 10, "bottom": 10, "left": 14, "right": 14 }],
+        "visualHeader": [{ "foreground": { "solid": { "color": "#0070F2" } }, "background": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "categoryAxis": [{ "labelColor": { "solid": { "color": "#556B82" } }, "fontSize": 9, "gridlineColor": { "solid": { "color": "#EAECEE" } } }],
+        "valueAxis": [{ "labelColor": { "solid": { "color": "#556B82" } }, "fontSize": 9, "gridlineColor": { "solid": { "color": "#EAECEE" } }, "gridlineStyle": "dotted" }],
+        "legend": [{ "labelColor": { "solid": { "color": "#556B82" } }, "fontSize": 9, "position": "Top" }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F5F6F7" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F5F6F7" } }, "transparency": 0 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#0070F2" } }, "fontSize": 26, "fontFamily": "Segoe UI Semibold" }],
+        "categoryLabels": [{ "show": true, "color": { "solid": { "color": "#556B82" } }, "fontSize": 10 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{ "fontColor": { "solid": { "color": "#556B82" } }, "textSize": 10, "fontFamily": "Segoe UI Semibold" }],
+        "items": [{ "fontColor": { "solid": { "color": "#1D2D3E" } }, "textSize": 10, "outline": "None" }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#1D2D3E" } }, "backColor": { "solid": { "color": "#F5F6F7" } }, "fontFamily": "Segoe UI Semibold" }],
+        "rowHeaders": [{ "fontColor": { "solid": { "color": "#1D2D3E" } } }],
+        "values": [{ "fontColorPrimary": { "solid": { "color": "#1D2D3E" } }, "backColorPrimary": { "solid": { "color": "#FFFFFF" } }, "backColorSecondary": { "solid": { "color": "#F7FAFD" } } }],
+        "subTotals": [{ "fontColor": { "solid": { "color": "#0040B0" } }, "backColor": { "solid": { "color": "#EBF8FF" } } }],
+        "total": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#0070F2" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#1D2D3E" } }, "backColor": { "solid": { "color": "#F5F6F7" } }, "fontFamily": "Segoe UI Semibold" }],
+        "values": [{ "fontColorPrimary": { "solid": { "color": "#1D2D3E" } }, "backColorPrimary": { "solid": { "color": "#FFFFFF" } }, "backColorSecondary": { "solid": { "color": "#F7FAFD" } } }],
+        "total": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#0070F2" } } }]
+      }
+    },
+    "waterfallChart": {
+      "*": {
+        "sentimentColors": [{ "increaseFill": { "solid": { "color": "#0070F2" } }, "decreaseFill": { "solid": { "color": "#E76500" } }, "totalFill": { "solid": { "color": "#0040B0" } } }]
+      }
+    }
+  }
+}

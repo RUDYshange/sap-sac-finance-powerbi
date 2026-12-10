@@ -1,0 +1,31 @@
+relationship 2488ed7d-1039-4749-845c-bbc3c952f8f6
+	fromColumn: FactFinance.Date
+	toColumn: DimDate.Date
+
+relationship d5b72c48-a628-4751-a071-fb7841fb775d
+	fromColumn: FactFinance.VersionID
+	toColumn: DimVersion.VersionID
+
+relationship e76ec663-b7bb-4c8e-963e-db7bf8b65502
+	fromColumn: FactFinance.RACCT
+	toColumn: DimAccount.AccountID
+
+relationship d09cf5d9-9d02-481c-a9c6-dc543b8576ef
+	fromColumn: FactFinance.RBUKRS
+	toColumn: DimCompanyCode.CompanyCode
+
+relationship 59884bc5-76d4-4759-95db-73fcca5f5256
+	fromColumn: FactFinance.PRCTR
+	toColumn: DimProfitCenter.ProfitCenter
+
+relationship e194ecd8-d81f-4b9a-9568-da51b1517fec
+	fromColumn: FactFinance.RCNTR
+	toColumn: DimCostCenter.CostCenter
+
+relationship 021072d6-4e23-4fea-9e1e-23cc38739566
+	fromColumn: FactFinance.MATNR
+	toColumn: DimProduct.Material
+
+relationship cb4de9f2-f674-4bae-84cc-1ddd5f26e108
+	fromColumn: FactFinance.KUNNR
+	toColumn: DimCustomer.Customer

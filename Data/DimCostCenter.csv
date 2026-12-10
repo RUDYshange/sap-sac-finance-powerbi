@@ -1,0 +1,7 @@
+CostCenter,CostCenterName,FunctionalArea
+CC_SALES,Sales,YB30
+CC_MKT,Marketing,YB40
+CC_ADMIN,Administration,YB50
+CC_IT,IT,YB50
+CC_PROD,Production,YB10
+CC_LOG,Logistics,YB20

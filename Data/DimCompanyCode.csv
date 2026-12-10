@@ -1,0 +1,5 @@
+CompanyCode,CompanyName,Country,LocalCurrency,Region,FX_to_EUR
+1010,Global Bike Germany GmbH,DE,EUR,Europe,1.0
+1710,Global Bike Inc.,US,USD,Americas,0.92
+2910,Global Bike South Africa (Pty) Ltd,ZA,ZAR,EMEA,0.05
+3310,Global Bike UK Ltd,GB,GBP,Europe,1.17

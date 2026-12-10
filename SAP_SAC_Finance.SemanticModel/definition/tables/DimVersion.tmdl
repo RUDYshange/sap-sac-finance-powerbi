@@ -1,0 +1,38 @@
+table DimVersion
+	lineageTag: 3dfa4bf0-4ea6-48cc-b904-1f1eb99b821b
+
+	column VersionID
+		dataType: string
+		isKey
+		lineageTag: efeb1358-361a-4f37-8cd7-84612ac9e740
+		summarizeBy: none
+		sourceColumn: VersionID
+
+	column Description
+		dataType: string
+		lineageTag: 7e27f058-2976-4332-9c3a-614ae412f7ac
+		summarizeBy: none
+		sourceColumn: Description
+
+	column Category
+		dataType: string
+		sortByColumn: SortOrder
+		lineageTag: 0139a492-b0f9-4ab9-86eb-f9df9f13a461
+		summarizeBy: none
+		sourceColumn: Category
+
+	column SortOrder
+		dataType: int64
+		lineageTag: 96f74ab6-df53-42f5-8a75-82aa16463f3b
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition DimVersion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimVersion.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"VersionID", type text}, {"Description", type text}, {"Category", type text}, {"SortOrder", Int64.Type}}, "en-US")
+				in
+				    Typed

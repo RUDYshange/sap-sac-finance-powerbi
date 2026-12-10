@@ -1,0 +1,31 @@
+table DimCostCenter
+	lineageTag: 0020e89d-03b0-4d3a-b40f-44a9809d008a
+
+	column CostCenter
+		dataType: string
+		isKey
+		lineageTag: 7e36435f-b330-4bf8-9405-6dffde148bf5
+		summarizeBy: none
+		sourceColumn: CostCenter
+
+	column CostCenterName
+		dataType: string
+		lineageTag: 0f9f51f9-c7ad-4891-99ea-69fdeded4fbb
+		summarizeBy: none
+		sourceColumn: CostCenterName
+
+	column FunctionalArea
+		dataType: string
+		lineageTag: e2e470b0-afec-419f-90c6-5a16542f1cdf
+		summarizeBy: none
+		sourceColumn: FunctionalArea
+
+	partition DimCostCenter = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimCostCenter.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CostCenter", type text}, {"CostCenterName", type text}, {"FunctionalArea", type text}}, "en-US")
+				in
+				    Typed

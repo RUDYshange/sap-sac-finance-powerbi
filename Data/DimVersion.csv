@@ -1,0 +1,4 @@
+VersionID,Description,Category,SortOrder
+public.Actual,Actual,Actual,1
+public.Budget,Budget 2025-2026,Budget,2
+public.Forecast,Forecast 2026 (11+1),Forecast,3

@@ -1,0 +1,18 @@
+Material,MaterialDescription,ProductGroup,ProfitCenter,ListPrice_EUR,BaseUnit
+MAT00001,Deluxe Touring Bike,Road,PC_ROAD,2095.87,PC
+MAT00002,Professional Touring Bike,Road,PC_ROAD,1733.99,PC
+MAT00003,Aero Race Bike,Road,PC_ROAD,2187.29,PC
+MAT00004,Endurance Carbon,Road,PC_ROAD,2013.16,PC
+MAT00005,Off-Road Hardtail,Mountain,PC_MTB,1134.76,PC
+MAT00006,Trail Full-Suspension,Mountain,PC_MTB,1928.06,PC
+MAT00007,Downhill Pro,Mountain,PC_MTB,1735.03,PC
+MAT00008,City E-Bike,E-Bike,PC_EBIKE,3749.24,PC
+MAT00009,E-MTB Trail,E-Bike,PC_EBIKE,2485.98,PC
+MAT00010,Cargo E-Bike,E-Bike,PC_EBIKE,3104.74,PC
+MAT00011,Helmet Pro,Accessories,PC_ACC,41.51,PC
+MAT00012,Knee Pads,Accessories,PC_ACC,56.52,PC
+MAT00013,Water Bottle,Accessories,PC_ACC,48.88,PC
+MAT00014,Repair Kit,Accessories,PC_ACC,53.71,PC
+MAT00015,Bike Lights,Accessories,PC_ACC,43.47,PC
+MAT00016,Annual Service,Service,PC_SVC,100.36,EA
+MAT00017,Warranty Extension,Service,PC_SVC,123.93,EA

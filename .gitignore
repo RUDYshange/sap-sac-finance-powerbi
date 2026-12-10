@@ -1,0 +1,10 @@
+# Power BI local files: user settings and the cached data model
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Windows / editor clutter
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/
+~$*

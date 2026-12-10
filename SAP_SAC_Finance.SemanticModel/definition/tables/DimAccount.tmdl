@@ -1,0 +1,74 @@
+table DimAccount
+	lineageTag: ada2acfd-6187-4de6-85bf-91a406f45256
+
+	column AccountID
+		dataType: string
+		isKey
+		lineageTag: ed8293c8-b5ad-42f9-ad3f-f502a15fa651
+		summarizeBy: none
+		sourceColumn: AccountID
+
+	column Description
+		dataType: string
+		sortByColumn: SortOrder
+		lineageTag: c6a5bd7d-02b8-45b5-99fb-b13cc753db47
+		summarizeBy: none
+		sourceColumn: Description
+
+	column accType
+		dataType: string
+		lineageTag: ccc316b3-f288-4ea1-bcf3-1aeca986f3ef
+		summarizeBy: none
+		sourceColumn: accType
+
+	column rateType
+		dataType: string
+		lineageTag: b800b527-1c5f-48e9-94ff-7a3349d86c97
+		summarizeBy: none
+		sourceColumn: rateType
+
+	column parentId
+		dataType: string
+		lineageTag: e3c6941f-8b86-4e62-b016-0011dcb24bcb
+		summarizeBy: none
+		sourceColumn: parentId
+
+	column PLGroup
+		dataType: string
+		lineageTag: 4c0fb3d6-dbd4-40d8-9ead-c80f8f00eb87
+		summarizeBy: none
+		sourceColumn: PLGroup
+
+	column SignFactor
+		dataType: int64
+		lineageTag: 73b7dbc6-e781-4dfb-aece-789c30719e0d
+		summarizeBy: none
+		sourceColumn: SignFactor
+
+	column SortOrder
+		dataType: int64
+		lineageTag: edfecf98-eeab-42cd-97cc-356ecc2edc34
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	column IsLeaf
+		dataType: boolean
+		lineageTag: 193b7522-4788-4265-b4d9-c9fb98d29d3a
+		summarizeBy: none
+		sourceColumn: IsLeaf
+
+	column ChartOfAccounts
+		dataType: string
+		lineageTag: 8b10b77a-8048-4b2a-a457-654641a2bba2
+		summarizeBy: none
+		sourceColumn: ChartOfAccounts
+
+	partition DimAccount = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimAccount.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"AccountID", type text}, {"Description", type text}, {"accType", type text}, {"rateType", type text}, {"parentId", type text}, {"PLGroup", type text}, {"SignFactor", Int64.Type}, {"SortOrder", Int64.Type}, {"IsLeaf", type logical}, {"ChartOfAccounts", type text}}, "en-US")
+				in
+				    Typed

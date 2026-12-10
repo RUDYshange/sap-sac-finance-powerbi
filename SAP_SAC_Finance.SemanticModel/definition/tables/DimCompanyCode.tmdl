@@ -1,0 +1,50 @@
+table DimCompanyCode
+	lineageTag: 087bc22d-5906-42c9-870e-27861aba688e
+
+	column CompanyCode
+		dataType: string
+		isKey
+		lineageTag: 1e447b35-cf7a-4e01-b784-c3864c10e739
+		summarizeBy: none
+		sourceColumn: CompanyCode
+
+	column CompanyName
+		dataType: string
+		lineageTag: 0c61e630-1a51-4be3-b26f-4cf265e0e71a
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+	column Country
+		dataType: string
+		lineageTag: fa8d312a-abbe-4ac6-9ce2-28f35718be3e
+		summarizeBy: none
+		sourceColumn: Country
+
+	column LocalCurrency
+		dataType: string
+		lineageTag: abfada24-31d1-4da8-b978-43a724e17be0
+		summarizeBy: none
+		sourceColumn: LocalCurrency
+
+	column Region
+		dataType: string
+		lineageTag: c69edbfd-d793-4060-a394-90f0288e9f14
+		summarizeBy: none
+		sourceColumn: Region
+
+	column FX_to_EUR
+		dataType: double
+		formatString: #,0
+		lineageTag: 7e4bbc5b-8274-4fd0-82a4-a6bdf584827a
+		summarizeBy: sum
+		sourceColumn: FX_to_EUR
+
+	partition DimCompanyCode = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimCompanyCode.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CompanyCode", type text}, {"CompanyName", type text}, {"Country", type text}, {"LocalCurrency", type text}, {"Region", type text}, {"FX_to_EUR", type number}}, "en-US")
+				in
+				    Typed

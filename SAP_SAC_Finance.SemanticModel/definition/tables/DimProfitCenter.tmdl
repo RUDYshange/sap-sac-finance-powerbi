@@ -1,0 +1,31 @@
+table DimProfitCenter
+	lineageTag: 2de89977-5375-40b3-91af-1593ecad829c
+
+	column ProfitCenter
+		dataType: string
+		isKey
+		lineageTag: da0940ae-d835-4ae3-a4f2-61cb8e7b9c7e
+		summarizeBy: none
+		sourceColumn: ProfitCenter
+
+	column ProfitCenterName
+		dataType: string
+		lineageTag: ba4784c7-054d-4569-b304-2e1f243a0129
+		summarizeBy: none
+		sourceColumn: ProfitCenterName
+
+	column Segment
+		dataType: string
+		lineageTag: 97aeceec-cf67-407f-8f2a-ca6d7ed071ee
+		summarizeBy: none
+		sourceColumn: Segment
+
+	partition DimProfitCenter = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimProfitCenter.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ProfitCenter", type text}, {"ProfitCenterName", type text}, {"Segment", type text}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,379 @@
+{
+  "config": "{\"version\":\"5.43\",\"themeCollection\":{\"customTheme\":{\"version\":\"5.43\",\"type\":2,\"name\":\"FioriBlue.json\"}},\"activeSectionIndex\":0,\"objects\":{}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "RegisteredResources",
+        "type": 1,
+        "disabled": false,
+        "items": [
+          {
+            "type": 202,
+            "path": "FioriBlue.json",
+            "name": "FioriBlue.json"
+          },
+          {
+            "type": 100,
+            "path": "GlobalBikeLogo.svg",
+            "name": "GlobalBikeLogo.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection0",
+      "displayName": "P&L Overview",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"4569eed71ee443368e95\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimDate.FiscalYear\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimDate\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"FiscalYear\"},\"Name\":\"DimDate.FiscalYear\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 436,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"70c70d9e70d949059b88\",\"layouts\":[{\"id\":0,\"position\":{\"x\":436,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimCompanyCode.CompanyName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimCompanyCode\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CompanyName\"},\"Name\":\"DimCompanyCode.CompanyName\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 852,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"0ddbaaa0988d4064aad7\",\"layouts\":[{\"id\":0,\"position\":{\"x\":852,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimProfitCenter.ProfitCenterName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimProfitCenter\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ProfitCenterName\"},\"Name\":\"DimProfitCenter.ProfitCenterName\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 156,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\":\"28fefe6570c347448f0e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":156,\"z\":0,\"width\":240,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.Net Revenue\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Net Revenue\"},\"Name\":\"FactFinance.Net Revenue\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 156,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\":\"14c473a164be4313b81f\",\"layouts\":[{\"id\":0,\"position\":{\"x\":270,\"y\":156,\"z\":0,\"width\":240,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.Gross Margin %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Gross Margin %\"},\"Name\":\"FactFinance.Gross Margin %\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 156,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\":\"61a68b24e5a0459d9622\",\"layouts\":[{\"id\":0,\"position\":{\"x\":520,\"y\":156,\"z\":0,\"width\":240,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.EBIT\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"EBIT\"},\"Name\":\"FactFinance.EBIT\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 156,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\":\"cd920395b95c421cabf6\",\"layouts\":[{\"id\":0,\"position\":{\"x\":770,\"y\":156,\"z\":0,\"width\":240,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.EBIT Margin %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"EBIT Margin %\"},\"Name\":\"FactFinance.EBIT Margin %\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 156,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\":\"8593b192829d48839c1f\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1020,\"y\":156,\"z\":0,\"width\":240,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.Var Act vs Bud YTD %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Var Act vs Bud YTD %\"},\"Name\":\"FactFinance.Var Act vs Bud YTD %\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 276,
+          "z": 0,
+          "width": 760,
+          "height": 250,
+          "config": "{\"name\":\"57ebd73333bf4fa3adbd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":276,\"z\":0,\"width\":760,\"height\":250}}],\"singleVisual\":{\"visualType\":\"lineClusteredColumnComboChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DimDate.YearMonth\"}],\"Y\":[{\"queryRef\":\"FactFinance.Net Revenue\"},{\"queryRef\":\"FactFinance.Net Revenue Budget\"}],\"Y2\":[{\"queryRef\":\"FactFinance.Gross Margin %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimDate\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"YearMonth\"},\"Name\":\"DimDate.YearMonth\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Net Revenue\"},\"Name\":\"FactFinance.Net Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Net Revenue Budget\"},\"Name\":\"FactFinance.Net Revenue Budget\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Gross Margin %\"},\"Name\":\"FactFinance.Gross Margin %\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Net Revenue Actual vs Budget'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 790,
+          "y": 276,
+          "z": 0,
+          "width": 470,
+          "height": 250,
+          "config": "{\"name\":\"a4b77611a0854f6da376\",\"layouts\":[{\"id\":0,\"position\":{\"x\":790,\"y\":276,\"z\":0,\"width\":470,\"height\":250}}],\"singleVisual\":{\"visualType\":\"waterfallChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DimAccount.PLGroup\"}],\"Y\":[{\"queryRef\":\"FactFinance.Actual\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimAccount\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"PLGroup\"},\"Name\":\"DimAccount.PLGroup\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Actual\"},\"Name\":\"FactFinance.Actual\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'P&L Bridge to EBIT'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 536,
+          "z": 0,
+          "width": 1240,
+          "height": 240,
+          "config": "{\"name\":\"6e0bf3b7842c487a8b08\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":536,\"z\":0,\"width\":1240,\"height\":240}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Rows\":[{\"queryRef\":\"DimAccount.PLGroup\"},{\"queryRef\":\"DimAccount.Description\"}],\"Values\":[{\"queryRef\":\"FactFinance.Actual\"},{\"queryRef\":\"FactFinance.Budget\"},{\"queryRef\":\"FactFinance.Forecast\"},{\"queryRef\":\"FactFinance.Var Act vs Bud\"},{\"queryRef\":\"FactFinance.Var Act vs Bud %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimAccount\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"PLGroup\"},\"Name\":\"DimAccount.PLGroup\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Description\"},\"Name\":\"DimAccount.Description\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Actual\"},\"Name\":\"FactFinance.Actual\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Budget\"},\"Name\":\"FactFinance.Budget\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Forecast\"},\"Name\":\"FactFinance.Forecast\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Var Act vs Bud\"},\"Name\":\"FactFinance.Var Act vs Bud\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Var Act vs Bud %\"},\"Name\":\"FactFinance.Var Act vs Bud %\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'P&L by Account (SAC Account dimension)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1000,
+          "width": 64,
+          "height": 56,
+          "config": "{\"name\":\"hdrLogo0\",\"layouts\":[{\"id\":0,\"position\":{\"y\":0,\"z\":1000,\"height\":56,\"width\":64,\"x\":0}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"ItemName\":\"GlobalBikeLogo.svg\",\"PackageType\":1,\"PackageName\":\"RegisteredResources\"}}}}}],\"imageScaling\":[{\"properties\":{\"imageScalingType\":{\"expr\":{\"Literal\":{\"Value\":\"'Fit'\"}}}}}]},\"vcObjects\":{\"border\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"dropShadow\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"visualHeader\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"background\":{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#0070F2'\"}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},\"title\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "z": 1000,
+          "width": 1216,
+          "height": 56,
+          "config": "{\"name\":\"hdrTitle0\",\"layouts\":[{\"id\":0,\"position\":{\"y\":0,\"z\":1000,\"height\":56,\"width\":1216,\"x\":64}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"textStyle\":{\"color\":\"#FFFFFF\",\"fontFamily\":\"Segoe UI Semibold\",\"fontSize\":\"16pt\"},\"value\":\"Global Bike  \"},{\"textStyle\":{\"color\":\"#D1EFFF\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"16pt\"},\"value\":\"Finance Cockpit  ›  P&L Overview\"}]},{\"textRuns\":[{\"textStyle\":{\"color\":\"#D1EFFF\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"9pt\"},\"value\":\"SAP S/4HANA × SAP Analytics Cloud  ·  FY2025–FY2026  ·  Group currency EUR\"}]}]}}]},\"vcObjects\":{\"border\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"dropShadow\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"visualHeader\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"background\":{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#0070F2'\"}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},\"title\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 790
+    },
+    {
+      "name": "ReportSection1",
+      "displayName": "Plan vs Actual",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"83f77c877a514bceba20\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimDate.FiscalYear\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimDate\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"FiscalYear\"},\"Name\":\"DimDate.FiscalYear\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 436,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"fa88909eb5964d16aa72\",\"layouts\":[{\"id\":0,\"position\":{\"x\":436,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimCompanyCode.CompanyName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimCompanyCode\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CompanyName\"},\"Name\":\"DimCompanyCode.CompanyName\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 852,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"46b1beef500347eb8aee\",\"layouts\":[{\"id\":0,\"position\":{\"x\":852,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimProfitCenter.ProfitCenterName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimProfitCenter\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ProfitCenterName\"},\"Name\":\"DimProfitCenter.ProfitCenterName\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 156,
+          "z": 0,
+          "width": 620,
+          "height": 300,
+          "config": "{\"name\":\"c04edf7be68a490f82e0\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":156,\"z\":0,\"width\":620,\"height\":300}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DimCompanyCode.CompanyName\"}],\"Y\":[{\"queryRef\":\"FactFinance.Actual\"},{\"queryRef\":\"FactFinance.Budget\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimCompanyCode\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CompanyName\"},\"Name\":\"DimCompanyCode.CompanyName\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Actual\"},\"Name\":\"FactFinance.Actual\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Budget\"},\"Name\":\"FactFinance.Budget\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'EBIT by Company Code'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 156,
+          "z": 0,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\":\"e5943b6346914b95ae9b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":156,\"z\":0,\"width\":610,\"height\":300}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DimDate.YearMonth\"}],\"Y\":[{\"queryRef\":\"FactFinance.Actual\"},{\"queryRef\":\"FactFinance.Budget\"},{\"queryRef\":\"FactFinance.Forecast\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimDate\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"YearMonth\"},\"Name\":\"DimDate.YearMonth\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Actual\"},\"Name\":\"FactFinance.Actual\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Budget\"},\"Name\":\"FactFinance.Budget\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Forecast\"},\"Name\":\"FactFinance.Forecast\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'EBIT Trend: Actual / Budget / Forecast'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 466,
+          "z": 0,
+          "width": 620,
+          "height": 310,
+          "config": "{\"name\":\"62beac8d7c304e85a082\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":466,\"z\":0,\"width\":620,\"height\":310}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Rows\":[{\"queryRef\":\"DimCostCenter.CostCenterName\"}],\"Values\":[{\"queryRef\":\"FactFinance.OPEX\"},{\"queryRef\":\"FactFinance.Var Act vs Bud\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimCostCenter\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CostCenterName\"},\"Name\":\"DimCostCenter.CostCenterName\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"OPEX\"},\"Name\":\"FactFinance.OPEX\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Var Act vs Bud\"},\"Name\":\"FactFinance.Var Act vs Bud\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'OPEX by Cost Center'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 466,
+          "z": 0,
+          "width": 610,
+          "height": 310,
+          "config": "{\"name\":\"b2d7a1ce61bc44bd9b06\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":466,\"z\":0,\"width\":610,\"height\":310}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Rows\":[{\"queryRef\":\"DimDate.FiscalYear\"},{\"queryRef\":\"DimDate.Quarter\"}],\"Columns\":[{\"queryRef\":\"DimVersion.Category\"}],\"Values\":[{\"queryRef\":\"FactFinance.Signed Amount\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimDate\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"DimVersion\",\"Type\":0},{\"Name\":\"t2\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"FiscalYear\"},\"Name\":\"DimDate.FiscalYear\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Quarter\"},\"Name\":\"DimDate.Quarter\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Category\"},\"Name\":\"DimVersion.Category\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t2\"}},\"Property\":\"Signed Amount\"},\"Name\":\"FactFinance.Signed Amount\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'EBIT by Version (SAC Version dimension)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1000,
+          "width": 64,
+          "height": 56,
+          "config": "{\"name\":\"hdrLogo1\",\"layouts\":[{\"id\":0,\"position\":{\"y\":0,\"z\":1000,\"height\":56,\"width\":64,\"x\":0}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"ItemName\":\"GlobalBikeLogo.svg\",\"PackageType\":1,\"PackageName\":\"RegisteredResources\"}}}}}],\"imageScaling\":[{\"properties\":{\"imageScalingType\":{\"expr\":{\"Literal\":{\"Value\":\"'Fit'\"}}}}}]},\"vcObjects\":{\"border\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"dropShadow\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"visualHeader\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"background\":{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#0070F2'\"}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},\"title\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "z": 1000,
+          "width": 1216,
+          "height": 56,
+          "config": "{\"name\":\"hdrTitle1\",\"layouts\":[{\"id\":0,\"position\":{\"y\":0,\"z\":1000,\"height\":56,\"width\":1216,\"x\":64}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"textStyle\":{\"color\":\"#FFFFFF\",\"fontFamily\":\"Segoe UI Semibold\",\"fontSize\":\"16pt\"},\"value\":\"Global Bike  \"},{\"textStyle\":{\"color\":\"#D1EFFF\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"16pt\"},\"value\":\"Finance Cockpit  ›  Plan vs Actual\"}]},{\"textRuns\":[{\"textStyle\":{\"color\":\"#D1EFFF\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"9pt\"},\"value\":\"SAP S/4HANA × SAP Analytics Cloud  ·  FY2025–FY2026  ·  Group currency EUR\"}]}]}}]},\"vcObjects\":{\"border\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"dropShadow\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"visualHeader\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"background\":{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#0070F2'\"}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},\"title\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 790
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Product & Customer",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"a1eb0217b51e468a95b2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimDate.FiscalYear\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimDate\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"FiscalYear\"},\"Name\":\"DimDate.FiscalYear\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 436,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"7e078e45cf474964b1fd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":436,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimCompanyCode.CompanyName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimCompanyCode\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CompanyName\"},\"Name\":\"DimCompanyCode.CompanyName\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 852,
+          "y": 76,
+          "z": 0,
+          "width": 408,
+          "height": 60,
+          "config": "{\"name\":\"6886bf1eb1d54f15862b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":852,\"y\":76,\"z\":0,\"width\":408,\"height\":60}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"DimProfitCenter.ProfitCenterName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimProfitCenter\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ProfitCenterName\"},\"Name\":\"DimProfitCenter.ProfitCenterName\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 156,
+          "z": 0,
+          "width": 302,
+          "height": 110,
+          "config": "{\"name\":\"0fe6e31cafd34d00a451\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":156,\"z\":0,\"width\":302,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.Net Revenue\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Net Revenue\"},\"Name\":\"FactFinance.Net Revenue\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 332,
+          "y": 156,
+          "z": 0,
+          "width": 302,
+          "height": 110,
+          "config": "{\"name\":\"379f70cf4aef493d8c34\",\"layouts\":[{\"id\":0,\"position\":{\"x\":332,\"y\":156,\"z\":0,\"width\":302,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.Quantity\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Quantity\"},\"Name\":\"FactFinance.Quantity\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644,
+          "y": 156,
+          "z": 0,
+          "width": 302,
+          "height": 110,
+          "config": "{\"name\":\"12c386be160c408fb079\",\"layouts\":[{\"id\":0,\"position\":{\"x\":644,\"y\":156,\"z\":0,\"width\":302,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.Gross Margin\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Gross Margin\"},\"Name\":\"FactFinance.Gross Margin\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 956,
+          "y": 156,
+          "z": 0,
+          "width": 302,
+          "height": 110,
+          "config": "{\"name\":\"e1723f1e9c1d43ccb7e9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":956,\"y\":156,\"z\":0,\"width\":302,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"FactFinance.Gross Margin %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Gross Margin %\"},\"Name\":\"FactFinance.Gross Margin %\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 276,
+          "z": 0,
+          "width": 620,
+          "height": 250,
+          "config": "{\"name\":\"01a15f0109c74ed89021\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":276,\"z\":0,\"width\":620,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DimProduct.ProductGroup\"}],\"Y\":[{\"queryRef\":\"FactFinance.Net Revenue\"},{\"queryRef\":\"FactFinance.Gross Margin\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimProduct\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ProductGroup\"},\"Name\":\"DimProduct.ProductGroup\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Net Revenue\"},\"Name\":\"FactFinance.Net Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Gross Margin\"},\"Name\":\"FactFinance.Gross Margin\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue & Margin by Product Group'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 276,
+          "z": 0,
+          "width": 610,
+          "height": 250,
+          "config": "{\"name\":\"31112b4a017a4b048c4b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":276,\"z\":0,\"width\":610,\"height\":250}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"DimCustomer.CustomerGroup\"}],\"Y\":[{\"queryRef\":\"FactFinance.Net Revenue\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimCustomer\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CustomerGroup\"},\"Name\":\"DimCustomer.CustomerGroup\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Net Revenue\"},\"Name\":\"FactFinance.Net Revenue\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue by Customer Group'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 536,
+          "z": 0,
+          "width": 620,
+          "height": 240,
+          "config": "{\"name\":\"7d55661fb77e46f58894\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":536,\"z\":0,\"width\":620,\"height\":240}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"DimProduct.Material\"},{\"queryRef\":\"DimProduct.MaterialDescription\"},{\"queryRef\":\"FactFinance.Quantity\"},{\"queryRef\":\"FactFinance.Net Revenue\"},{\"queryRef\":\"FactFinance.Gross Margin %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimProduct\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Material\"},\"Name\":\"DimProduct.Material\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"MaterialDescription\"},\"Name\":\"DimProduct.MaterialDescription\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Quantity\"},\"Name\":\"FactFinance.Quantity\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Net Revenue\"},\"Name\":\"FactFinance.Net Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Gross Margin %\"},\"Name\":\"FactFinance.Gross Margin %\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Materials'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 536,
+          "z": 0,
+          "width": 610,
+          "height": 240,
+          "config": "{\"name\":\"887510d8b5be43958946\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":536,\"z\":0,\"width\":610,\"height\":240}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"DimCustomer.Customer\"},{\"queryRef\":\"DimCustomer.CustomerName\"},{\"queryRef\":\"DimCustomer.Country\"},{\"queryRef\":\"FactFinance.Net Revenue\"},{\"queryRef\":\"FactFinance.Gross Margin %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"DimCustomer\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"FactFinance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Customer\"},\"Name\":\"DimCustomer.Customer\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"CustomerName\"},\"Name\":\"DimCustomer.CustomerName\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Country\"},\"Name\":\"DimCustomer.Country\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Net Revenue\"},\"Name\":\"FactFinance.Net Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Gross Margin %\"},\"Name\":\"FactFinance.Gross Margin %\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Customers'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1000,
+          "width": 64,
+          "height": 56,
+          "config": "{\"name\":\"hdrLogo2\",\"layouts\":[{\"id\":0,\"position\":{\"y\":0,\"z\":1000,\"height\":56,\"width\":64,\"x\":0}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"ItemName\":\"GlobalBikeLogo.svg\",\"PackageType\":1,\"PackageName\":\"RegisteredResources\"}}}}}],\"imageScaling\":[{\"properties\":{\"imageScalingType\":{\"expr\":{\"Literal\":{\"Value\":\"'Fit'\"}}}}}]},\"vcObjects\":{\"border\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"dropShadow\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"visualHeader\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"background\":{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#0070F2'\"}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},\"title\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "z": 1000,
+          "width": 1216,
+          "height": 56,
+          "config": "{\"name\":\"hdrTitle2\",\"layouts\":[{\"id\":0,\"position\":{\"y\":0,\"z\":1000,\"height\":56,\"width\":1216,\"x\":64}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"textStyle\":{\"color\":\"#FFFFFF\",\"fontFamily\":\"Segoe UI Semibold\",\"fontSize\":\"16pt\"},\"value\":\"Global Bike  \"},{\"textStyle\":{\"color\":\"#D1EFFF\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"16pt\"},\"value\":\"Finance Cockpit  ›  Product & Customer\"}]},{\"textRuns\":[{\"textStyle\":{\"color\":\"#D1EFFF\",\"fontFamily\":\"Segoe UI\",\"fontSize\":\"9pt\"},\"value\":\"SAP S/4HANA × SAP Analytics Cloud  ·  FY2025–FY2026  ·  Group currency EUR\"}]}]}}]},\"vcObjects\":{\"border\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"dropShadow\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"visualHeader\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"background\":{\"properties\":{\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#0070F2'\"}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},\"title\":{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 790
+    }
+  ],
+  "filters": "[]"
+}

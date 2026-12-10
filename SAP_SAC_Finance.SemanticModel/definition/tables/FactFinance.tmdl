@@ -1,0 +1,203 @@
+table FactFinance
+	lineageTag: e5529af5-bffa-455f-948e-418628a9d5c4
+
+	measure 'Amount' = SUM(FactFinance[KSL_AmountGC])
+		formatString: #,0
+		displayFolder: 0 Base
+		lineageTag: fe586152-3499-4f65-a53b-671022b0f355
+
+	measure 'Signed Amount' = SUMX(FactFinance, FactFinance[KSL_AmountGC] * RELATED(DimAccount[SignFactor]))
+		formatString: #,0
+		displayFolder: 0 Base
+		lineageTag: 1b6861db-a639-484d-95a3-928f73e0abb4
+
+	measure 'Actual' = CALCULATE([Signed Amount], DimVersion[Category] = "Actual")
+		formatString: #,0
+		displayFolder: 1 Versions
+		lineageTag: 0fe1e6e7-5251-4e94-9eea-24bd6ebddd66
+
+	measure 'Budget' = CALCULATE([Signed Amount], DimVersion[Category] = "Budget")
+		formatString: #,0
+		displayFolder: 1 Versions
+		lineageTag: 67692cd6-5203-4f99-bbee-c137d16d90d9
+
+	measure 'Forecast' = CALCULATE([Signed Amount], DimVersion[Category] = "Forecast")
+		formatString: #,0
+		displayFolder: 1 Versions
+		lineageTag: 9a45dd15-af1e-463c-912e-97a229b0212a
+
+	measure 'Var Act vs Bud' = [Actual] - [Budget]
+		formatString: #,0;(#,0);0
+		displayFolder: 2 Variance
+		lineageTag: 09b49092-7c17-4e86-9945-9e7c11c3f40a
+
+	measure 'Var Act vs Bud %' = DIVIDE([Var Act vs Bud], ABS([Budget]))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Variance
+		lineageTag: 45c4a364-e90c-4b8e-93b6-9d82188d9498
+
+	measure 'Var Fcst vs Bud' = [Forecast] - [Budget]
+		formatString: #,0;(#,0);0
+		displayFolder: 2 Variance
+		lineageTag: f8e0771c-f92c-4c54-bfbf-86f7e45ce399
+
+	measure 'Budget (closed periods)' = CALCULATE([Budget], DimDate[IsClosedPeriod] = TRUE())
+		formatString: #,0
+		displayFolder: 2 Variance
+		lineageTag: 684132b0-0a08-4f34-b6ad-eb0ce6126c85
+
+	measure 'Var Act vs Bud YTD %' = DIVIDE([Actual] - [Budget (closed periods)], ABS([Budget (closed periods)]))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Variance
+		lineageTag: 40370671-c021-4460-85ae-26e99aff7d73
+
+	measure 'Net Revenue' = CALCULATE([Actual], DimAccount[PLGroup] = "Revenue")
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 58f16c41-0b7f-4261-ab88-5c777ed49d3e
+
+	measure 'COGS' = -CALCULATE([Actual], DimAccount[PLGroup] = "Cost of Goods Sold")
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 33aecc64-cd75-4b63-ada9-a912ce8c751f
+
+	measure 'Gross Margin' = [Net Revenue] - [COGS]
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 17eb777e-0636-4905-8784-9874bb069f55
+
+	measure 'Gross Margin %' = DIVIDE([Gross Margin], [Net Revenue])
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: 73e9e6a3-eb65-489e-96d6-d8811671f8eb
+
+	measure 'OPEX' = -CALCULATE([Actual], DimAccount[PLGroup] = "Operating Expenses")
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: af5c90b6-0d47-41e0-be5a-8d5609abfadf
+
+	measure 'EBIT' = [Actual]
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 9b30377d-be6d-4add-b9b5-fced4d9d4fcd
+
+	measure 'EBIT Margin %' = DIVIDE([EBIT], [Net Revenue])
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: eed55680-9942-4d39-b5df-b39a61594ca8
+
+	measure 'Net Revenue Budget' = CALCULATE([Budget], DimAccount[PLGroup] = "Revenue")
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: e3571d34-1b05-48d9-8b14-198b8654c5dd
+
+	measure 'Quantity' = CALCULATE(SUM(FactFinance[MSL_Quantity]), DimVersion[Category] = "Actual", DimAccount[PLGroup] = "Revenue")
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: f3bd403f-38cc-4eed-bba5-3650e691f0c3
+
+	column VersionID
+		dataType: string
+		isHidden
+		lineageTag: 4b3f8703-633a-46d9-908e-81faa8c74075
+		summarizeBy: none
+		sourceColumn: VersionID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: d67e688c-34f0-4f0e-a53a-e9c8b768fe54
+		summarizeBy: none
+		sourceColumn: Date
+
+	column RACCT
+		dataType: string
+		isHidden
+		lineageTag: 95253b0d-fd93-4dd9-902a-60f6dbca10f6
+		summarizeBy: none
+		sourceColumn: RACCT
+
+	column RBUKRS
+		dataType: string
+		isHidden
+		lineageTag: 7ca3d2e8-bd9b-4554-bb40-596cf3a267c8
+		summarizeBy: none
+		sourceColumn: RBUKRS
+
+	column PRCTR
+		dataType: string
+		isHidden
+		lineageTag: 7115a7a9-8074-4591-a90c-9d1ee8fe607c
+		summarizeBy: none
+		sourceColumn: PRCTR
+
+	column RCNTR
+		dataType: string
+		isHidden
+		lineageTag: d641972b-4eae-4574-a842-867010192dc4
+		summarizeBy: none
+		sourceColumn: RCNTR
+
+	column MATNR
+		dataType: string
+		isHidden
+		lineageTag: 577697ad-02e0-4d36-8e53-48d0f98a56b3
+		summarizeBy: none
+		sourceColumn: MATNR
+
+	column KUNNR
+		dataType: string
+		isHidden
+		lineageTag: 6b5afb2b-1b49-4cd4-be23-ec7f1166fa1e
+		summarizeBy: none
+		sourceColumn: KUNNR
+
+	column MSL_Quantity
+		dataType: double
+		formatString: #,0
+		lineageTag: 47ec4cc4-b2fe-4933-a83a-8d8bdce7b29e
+		summarizeBy: sum
+		sourceColumn: MSL_Quantity
+
+	column HSL_AmountLC
+		dataType: double
+		formatString: #,0
+		lineageTag: 1af4a9c0-dad9-48d2-a2ec-1cb1b4d98333
+		summarizeBy: sum
+		sourceColumn: HSL_AmountLC
+
+	column KSL_AmountGC
+		dataType: double
+		formatString: #,0
+		lineageTag: 7af530d5-6377-448d-9e44-fe19e4f750d6
+		summarizeBy: sum
+		sourceColumn: KSL_AmountGC
+
+	column RHCUR
+		dataType: string
+		lineageTag: 373a45f1-2f75-46ac-9853-c365604f12d9
+		summarizeBy: none
+		sourceColumn: RHCUR
+
+	column RKCUR
+		dataType: string
+		lineageTag: 8a18452f-7a5e-44ed-afe9-8a9d63fc4570
+		summarizeBy: none
+		sourceColumn: RKCUR
+
+	column BELNR
+		dataType: string
+		lineageTag: 234cbb7b-0255-49b8-bedc-e90a6f514066
+		summarizeBy: none
+		sourceColumn: BELNR
+
+	partition FactFinance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactFinance.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"VersionID", type text}, {"Date", type date}, {"RACCT", type text}, {"RBUKRS", type text}, {"PRCTR", type text}, {"RCNTR", type text}, {"MATNR", type text}, {"KUNNR", type text}, {"MSL_Quantity", type number}, {"HSL_AmountLC", type number}, {"KSL_AmountGC", type number}, {"RHCUR", type text}, {"RKCUR", type text}, {"BELNR", type text}}, "en-US")
+				in
+				    Typed

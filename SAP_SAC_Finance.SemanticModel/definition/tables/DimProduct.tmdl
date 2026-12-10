@@ -1,0 +1,50 @@
+table DimProduct
+	lineageTag: 5a478f78-c93d-4d71-b39d-dfa012047b65
+
+	column Material
+		dataType: string
+		isKey
+		lineageTag: 8522733e-885c-411a-8f1a-2f71d8bec8d0
+		summarizeBy: none
+		sourceColumn: Material
+
+	column MaterialDescription
+		dataType: string
+		lineageTag: 76893cc1-e0a3-4e80-b158-d09d6d5fe5e2
+		summarizeBy: none
+		sourceColumn: MaterialDescription
+
+	column ProductGroup
+		dataType: string
+		lineageTag: d4aecee0-7299-4b7b-91ef-ce38f676e0f7
+		summarizeBy: none
+		sourceColumn: ProductGroup
+
+	column ProfitCenter
+		dataType: string
+		lineageTag: c240ce16-bd16-41d1-bf1b-3d2a75791328
+		summarizeBy: none
+		sourceColumn: ProfitCenter
+
+	column ListPrice_EUR
+		dataType: double
+		formatString: #,0
+		lineageTag: 6fe6fc81-9a2f-4d36-a120-8ff36a14a045
+		summarizeBy: sum
+		sourceColumn: ListPrice_EUR
+
+	column BaseUnit
+		dataType: string
+		lineageTag: a9a99084-a871-45e2-98eb-702f2933daa8
+		summarizeBy: none
+		sourceColumn: BaseUnit
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimProduct.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Material", type text}, {"MaterialDescription", type text}, {"ProductGroup", type text}, {"ProfitCenter", type text}, {"ListPrice_EUR", type number}, {"BaseUnit", type text}}, "en-US")
+				in
+				    Typed

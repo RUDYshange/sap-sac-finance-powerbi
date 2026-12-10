@@ -1,0 +1,21 @@
+Customer,CustomerName,CompanyCode,CustomerGroup,Country
+1000000,Bike World,1010,Online,DE
+1000017,Cycle Centre,1710,Retail,US
+1000034,Peak Sports,2910,Online,ZA
+1000051,Urban Wheels,3310,Online,GB
+1000068,Trail Masters,1010,Retail,DE
+1000085,Velo Haus,1710,Wholesale,US
+1000102,Spoke & Chain,2910,Retail,ZA
+1000119,Pedal Power,3310,Online,GB
+1000136,Ride On,1010,Online,DE
+1000153,Gear Up Outdoors,1710,Wholesale,US
+1000170,Two Wheels Co,2910,Retail,ZA
+1000187,Mountain Base,3310,Online,GB
+1000204,City Commuter,1010,Wholesale,DE
+1000221,Fast Lane Sports,1710,Online,US
+1000238,Cape Cycles,2910,Online,ZA
+1000255,Joburg Bikes,3310,Online,GB
+1000272,London Riders,1010,Online,DE
+1000289,Berlin Rad,1710,Retail,US
+1000306,Austin Bikes,2910,Wholesale,ZA
+1000323,Boulder Trail,3310,Wholesale,GB

@@ -1,0 +1,17 @@
+AccountID,Description,accType,rateType,parentId,PLGroup,SignFactor,SortOrder,IsLeaf,ChartOfAccounts
+PL_TOTAL,Operating Result (EBIT),INC,,,EBIT,1,0,False,YCOA
+41000000,Revenue Domestic,INC,AVG,REV,Revenue,1,1,True,YCOA
+41000100,Revenue Foreign,INC,AVG,REV,Revenue,1,2,True,YCOA
+44000000,Sales Deductions / Rebates,EXP,AVG,REV,Revenue,-1,3,True,YCOA
+50000000,COGS Material,EXP,AVG,COGS,Cost of Goods Sold,-1,4,True,YCOA
+50000100,COGS Freight,EXP,AVG,COGS,Cost of Goods Sold,-1,5,True,YCOA
+61000000,Salaries & Wages,EXP,AVG,OPEX,Operating Expenses,-1,6,True,YCOA
+61000100,Social Security,EXP,AVG,OPEX,Operating Expenses,-1,7,True,YCOA
+63000000,Rent & Facilities,EXP,AVG,OPEX,Operating Expenses,-1,8,True,YCOA
+64000000,IT & Software,EXP,AVG,OPEX,Operating Expenses,-1,9,True,YCOA
+65000000,Marketing,EXP,AVG,OPEX,Operating Expenses,-1,10,True,YCOA
+66000000,Travel,EXP,AVG,OPEX,Operating Expenses,-1,11,True,YCOA
+70000000,Depreciation,EXP,AVG,OPEX,Operating Expenses,-1,12,True,YCOA
+REV,Net Revenue,INC,,PL_TOTAL,Revenue,1,1,False,YCOA
+COGS,Cost of Goods Sold,EXP,,PL_TOTAL,Cost of Goods Sold,-1,4,False,YCOA
+OPEX,Operating Expenses,EXP,,PL_TOTAL,Operating Expenses,-1,6,False,YCOA
