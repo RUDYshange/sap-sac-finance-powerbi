@@ -29,3 +29,4 @@ table DimProfitCenter
 				    Typed = Table.TransformColumnTypes(Promoted, {{"ProfitCenter", type text}, {"ProfitCenterName", type text}, {"Segment", type text}}, "en-US")
 				in
 				    Typed
+

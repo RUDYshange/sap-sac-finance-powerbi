@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c4c55db88c3043968636",
+  "position": {
+    "x": 436,
+    "y": 150,
+    "z": 20300,
+    "height": 95,
+    "width": 198
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactFinance"
+                    }
+                  },
+                  "Property": "Net Revenue QTD"
+                }
+              },
+              "queryRef": "FactFinance.Net Revenue QTD"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e78abf96e6d1019e4538",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactFinance"
+              }
+            },
+            "Property": "Net Revenue QTD"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

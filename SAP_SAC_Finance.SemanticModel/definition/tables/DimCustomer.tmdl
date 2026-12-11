@@ -41,3 +41,4 @@ table DimCustomer
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Customer", type text}, {"CustomerName", type text}, {"CompanyCode", type text}, {"CustomerGroup", type text}, {"Country", type text}}, "en-US")
 				in
 				    Typed
+

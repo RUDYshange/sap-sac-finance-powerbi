@@ -48,3 +48,4 @@ table DimCompanyCode
 				    Typed = Table.TransformColumnTypes(Promoted, {{"CompanyCode", type text}, {"CompanyName", type text}, {"Country", type text}, {"LocalCurrency", type text}, {"Region", type text}, {"FX_to_EUR", type number}}, "en-US")
 				in
 				    Typed
+

@@ -48,3 +48,4 @@ table DimProduct
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Material", type text}, {"MaterialDescription", type text}, {"ProductGroup", type text}, {"ProfitCenter", type text}, {"ListPrice_EUR", type number}, {"BaseUnit", type text}}, "en-US")
 				in
 				    Typed
+

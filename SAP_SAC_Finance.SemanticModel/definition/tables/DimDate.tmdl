@@ -4,11 +4,13 @@ table DimDate
 
 	column Date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isKey
+		formatString: yyyy-mm-dd
 		lineageTag: ba296d67-2442-48b5-bd54-4136385b74c5
 		summarizeBy: none
 		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column FiscalYear
 		dataType: int64
@@ -42,10 +44,10 @@ table DimDate
 
 	column MonthName
 		dataType: string
-		sortByColumn: MonthNo
 		lineageTag: dc1e348f-816c-462e-b7d2-518c6679c82a
 		summarizeBy: none
 		sourceColumn: MonthName
+		sortByColumn: MonthNo
 
 	column YearMonth
 		dataType: string
@@ -74,3 +76,4 @@ table DimDate
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"FiscalYear", Int64.Type}, {"FiscalPeriod", Int64.Type}, {"FISCYEARPER", Int64.Type}, {"CalMonth", type text}, {"MonthNo", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"Quarter", type text}, {"IsClosedPeriod", type logical}}, "en-US")
 				in
 				    Typed
+

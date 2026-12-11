@@ -10,10 +10,10 @@ table DimAccount
 
 	column Description
 		dataType: string
-		sortByColumn: SortOrder
 		lineageTag: c6a5bd7d-02b8-45b5-99fb-b13cc753db47
 		summarizeBy: none
 		sourceColumn: Description
+		sortByColumn: SortOrder
 
 	column accType
 		dataType: string
@@ -72,3 +72,4 @@ table DimAccount
 				    Typed = Table.TransformColumnTypes(Promoted, {{"AccountID", type text}, {"Description", type text}, {"accType", type text}, {"rateType", type text}, {"parentId", type text}, {"PLGroup", type text}, {"SignFactor", Int64.Type}, {"SortOrder", Int64.Type}, {"IsLeaf", type logical}, {"ChartOfAccounts", type text}}, "en-US")
 				in
 				    Typed
+

@@ -16,10 +16,10 @@ table DimVersion
 
 	column Category
 		dataType: string
-		sortByColumn: SortOrder
 		lineageTag: 0139a492-b0f9-4ab9-86eb-f9df9f13a461
 		summarizeBy: none
 		sourceColumn: Category
+		sortByColumn: SortOrder
 
 	column SortOrder
 		dataType: int64
@@ -36,3 +36,4 @@ table DimVersion
 				    Typed = Table.TransformColumnTypes(Promoted, {{"VersionID", type text}, {"Description", type text}, {"Category", type text}, {"SortOrder", Int64.Type}}, "en-US")
 				in
 				    Typed
+

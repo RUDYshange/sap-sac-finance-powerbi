@@ -6,6 +6,12 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["FactFinance","DimAccount","DimVersion","DimDate","DimCompanyCode","DimProfitCenter","DimCostCenter","DimProduct","DimCustomer","DataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
 ref table FactFinance
 ref table DimAccount
 ref table DimVersion
@@ -15,3 +21,4 @@ ref table DimProfitCenter
 ref table DimCostCenter
 ref table DimProduct
 ref table DimCustomer
+

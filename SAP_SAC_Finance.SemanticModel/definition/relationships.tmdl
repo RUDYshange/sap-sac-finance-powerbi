@@ -29,3 +29,4 @@ relationship 021072d6-4e23-4fea-9e1e-23cc38739566
 relationship cb4de9f2-f674-4bae-84cc-1ddd5f26e108
 	fromColumn: FactFinance.KUNNR
 	toColumn: DimCustomer.Customer
+

@@ -1,7 +1,7 @@
 table FactFinance
 	lineageTag: e5529af5-bffa-455f-948e-418628a9d5c4
 
-	measure 'Amount' = SUM(FactFinance[KSL_AmountGC])
+	measure Amount = SUM(FactFinance[KSL_AmountGC])
 		formatString: #,0
 		displayFolder: 0 Base
 		lineageTag: fe586152-3499-4f65-a53b-671022b0f355
@@ -11,33 +11,33 @@ table FactFinance
 		displayFolder: 0 Base
 		lineageTag: 1b6861db-a639-484d-95a3-928f73e0abb4
 
-	measure 'Actual' = CALCULATE([Signed Amount], DimVersion[Category] = "Actual")
+	measure Actual = CALCULATE([Signed Amount], DimVersion[Category] = "Actual")
 		formatString: #,0
 		displayFolder: 1 Versions
 		lineageTag: 0fe1e6e7-5251-4e94-9eea-24bd6ebddd66
 
-	measure 'Budget' = CALCULATE([Signed Amount], DimVersion[Category] = "Budget")
+	measure Budget = CALCULATE([Signed Amount], DimVersion[Category] = "Budget")
 		formatString: #,0
 		displayFolder: 1 Versions
 		lineageTag: 67692cd6-5203-4f99-bbee-c137d16d90d9
 
-	measure 'Forecast' = CALCULATE([Signed Amount], DimVersion[Category] = "Forecast")
+	measure Forecast = CALCULATE([Signed Amount], DimVersion[Category] = "Forecast")
 		formatString: #,0
 		displayFolder: 1 Versions
 		lineageTag: 9a45dd15-af1e-463c-912e-97a229b0212a
 
 	measure 'Var Act vs Bud' = [Actual] - [Budget]
-		formatString: #,0;(#,0);0
+		formatString: ▲ #,0;▼ (#,0);● 0
 		displayFolder: 2 Variance
 		lineageTag: 09b49092-7c17-4e86-9945-9e7c11c3f40a
 
 	measure 'Var Act vs Bud %' = DIVIDE([Var Act vs Bud], ABS([Budget]))
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
 		displayFolder: 2 Variance
 		lineageTag: 45c4a364-e90c-4b8e-93b6-9d82188d9498
 
 	measure 'Var Fcst vs Bud' = [Forecast] - [Budget]
-		formatString: #,0;(#,0);0
+		formatString: ▲ #,0;▼ (#,0);● 0
 		displayFolder: 2 Variance
 		lineageTag: f8e0771c-f92c-4c54-bfbf-86f7e45ce399
 
@@ -47,7 +47,7 @@ table FactFinance
 		lineageTag: 684132b0-0a08-4f34-b6ad-eb0ce6126c85
 
 	measure 'Var Act vs Bud YTD %' = DIVIDE([Actual] - [Budget (closed periods)], ABS([Budget (closed periods)]))
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
 		displayFolder: 2 Variance
 		lineageTag: 40370671-c021-4460-85ae-26e99aff7d73
 
@@ -56,7 +56,7 @@ table FactFinance
 		displayFolder: 3 KPIs
 		lineageTag: 58f16c41-0b7f-4261-ab88-5c777ed49d3e
 
-	measure 'COGS' = -CALCULATE([Actual], DimAccount[PLGroup] = "Cost of Goods Sold")
+	measure COGS = -CALCULATE([Actual], DimAccount[PLGroup] = "Cost of Goods Sold")
 		formatString: #,0
 		displayFolder: 3 KPIs
 		lineageTag: 33aecc64-cd75-4b63-ada9-a912ce8c751f
@@ -71,12 +71,12 @@ table FactFinance
 		displayFolder: 3 KPIs
 		lineageTag: 73e9e6a3-eb65-489e-96d6-d8811671f8eb
 
-	measure 'OPEX' = -CALCULATE([Actual], DimAccount[PLGroup] = "Operating Expenses")
+	measure OPEX = -CALCULATE([Actual], DimAccount[PLGroup] = "Operating Expenses")
 		formatString: #,0
 		displayFolder: 3 KPIs
 		lineageTag: af5c90b6-0d47-41e0-be5a-8d5609abfadf
 
-	measure 'EBIT' = [Actual]
+	measure EBIT = [Actual]
 		formatString: #,0
 		displayFolder: 3 KPIs
 		lineageTag: 9b30377d-be6d-4add-b9b5-fced4d9d4fcd
@@ -91,10 +91,687 @@ table FactFinance
 		displayFolder: 3 KPIs
 		lineageTag: e3571d34-1b05-48d9-8b14-198b8654c5dd
 
-	measure 'Quantity' = CALCULATE(SUM(FactFinance[MSL_Quantity]), DimVersion[Category] = "Actual", DimAccount[PLGroup] = "Revenue")
+	measure Quantity = CALCULATE(SUM(FactFinance[MSL_Quantity]), DimVersion[Category] = "Actual", DimAccount[PLGroup] = "Revenue")
 		formatString: #,0
 		displayFolder: 3 KPIs
 		lineageTag: f3bd403f-38cc-4eed-bba5-3650e691f0c3
+
+	measure 'Reporting Date' =
+			VAR _lastClosed = CALCULATE(MAX(DimDate[Date]), DimDate[IsClosedPeriod] = TRUE())
+			RETURN COALESCE(_lastClosed, MAX(DimDate[Date]))
+		formatString: mmm yyyy
+		displayFolder: 4 Time Intelligence
+		lineageTag: 40fba166-15ac-4734-a8d3-b13229218301
+
+	measure 'Net Revenue MTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Net Revenue],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 847ff7aa-515e-405d-9b38-353e8ad3e9cc
+
+	measure 'Net Revenue QTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Net Revenue],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), (QUARTER(_end) - 1) * 3 + 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: a60d0a1d-1820-477f-8ddd-13ac97d26388
+
+	measure 'Net Revenue YTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Net Revenue],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 68881495-1e54-4abd-8952-448c75427aca
+
+	measure 'Net Revenue PY MTD' =
+			VAR _end = EDATE([Reporting Date], -12)
+			RETURN
+			    CALCULATE(
+			        [Net Revenue],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: a0d9def7-ffec-4b39-9143-5f3fdcd90e79
+
+	measure 'Net Revenue PY YTD' =
+			VAR _end = EDATE([Reporting Date], -12)
+			RETURN
+			    CALCULATE(
+			        [Net Revenue],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 6eeebb23-5c96-42ef-988f-2c0ef59759fd
+
+	measure 'Net Revenue PM' =
+			VAR _end = EDATE([Reporting Date], -1)
+			RETURN
+			    CALCULATE(
+			        [Net Revenue],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 0c46196c-1dea-4ac4-bafb-f8949597c444
+
+	measure 'Net Revenue MoM %' = IF(NOT ISBLANK([Net Revenue MTD]), DIVIDE([Net Revenue MTD] - [Net Revenue PM], ABS([Net Revenue PM])))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 6a1490b5-8bbb-4389-b748-7b2f5a5ad6b0
+
+	measure 'Net Revenue YoY % (MTD)' = IF(NOT ISBLANK([Net Revenue MTD]), DIVIDE([Net Revenue MTD] - [Net Revenue PY MTD], ABS([Net Revenue PY MTD])))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 9a4f03b4-3da6-4c7f-bb21-228692aea9fe
+
+	measure 'Net Revenue YoY % (YTD)' = DIVIDE([Net Revenue YTD] - [Net Revenue PY YTD], ABS([Net Revenue PY YTD]))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 9a543df7-01d4-484d-985c-b965839a2699
+
+	measure 'Gross Margin MTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Gross Margin],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 40bdee02-6115-4025-8518-3e38f8580107
+
+	measure 'Gross Margin QTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Gross Margin],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), (QUARTER(_end) - 1) * 3 + 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 3c3fd678-762b-4bcb-ae2f-b06635e32a5a
+
+	measure 'Gross Margin YTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Gross Margin],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 08a6d6cc-f1a0-4e7c-8862-51f7ef6828d6
+
+	measure 'Gross Margin PY MTD' =
+			VAR _end = EDATE([Reporting Date], -12)
+			RETURN
+			    CALCULATE(
+			        [Gross Margin],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 93d5be9d-786d-4377-ad86-8ddba91a7d80
+
+	measure 'Gross Margin PY YTD' =
+			VAR _end = EDATE([Reporting Date], -12)
+			RETURN
+			    CALCULATE(
+			        [Gross Margin],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 07f9f027-00a4-4665-bb48-71c88ac997ff
+
+	measure 'Gross Margin PM' =
+			VAR _end = EDATE([Reporting Date], -1)
+			RETURN
+			    CALCULATE(
+			        [Gross Margin],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 6ee8eed9-9c51-4be3-92b4-408a2000f371
+
+	measure 'Gross Margin MoM %' = IF(NOT ISBLANK([Gross Margin MTD]), DIVIDE([Gross Margin MTD] - [Gross Margin PM], ABS([Gross Margin PM])))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 7915f2ab-fe7a-4ab2-994b-b0857dde804c
+
+	measure 'Gross Margin YoY % (MTD)' = IF(NOT ISBLANK([Gross Margin MTD]), DIVIDE([Gross Margin MTD] - [Gross Margin PY MTD], ABS([Gross Margin PY MTD])))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: b1d6a1ed-86d7-4ab7-9e2d-330e34d51e9d
+
+	measure 'Gross Margin YoY % (YTD)' = DIVIDE([Gross Margin YTD] - [Gross Margin PY YTD], ABS([Gross Margin PY YTD]))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: b1fb9fd7-156b-454b-9037-970f91ad12d0
+
+	measure 'EBIT MTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [EBIT],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 7ae8fca9-5894-4cf5-8353-111ba20f263a
+
+	measure 'EBIT QTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [EBIT],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), (QUARTER(_end) - 1) * 3 + 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 9093f4d0-e487-472b-9351-3785c980102e
+
+	measure 'EBIT YTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [EBIT],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 3cbba328-b643-4cab-ae74-28f9194d07d9
+
+	measure 'EBIT PY MTD' =
+			VAR _end = EDATE([Reporting Date], -12)
+			RETURN
+			    CALCULATE(
+			        [EBIT],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: c79a069c-c961-419f-9fa2-07c8a6c0770c
+
+	measure 'EBIT PY YTD' =
+			VAR _end = EDATE([Reporting Date], -12)
+			RETURN
+			    CALCULATE(
+			        [EBIT],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 6314fade-f732-410c-9f93-6cbe6c34fb38
+
+	measure 'EBIT PM' =
+			VAR _end = EDATE([Reporting Date], -1)
+			RETURN
+			    CALCULATE(
+			        [EBIT],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 6a4790ec-9829-4269-9e49-5845c57fd636
+
+	measure 'EBIT MoM %' = IF(NOT ISBLANK([EBIT MTD]), DIVIDE([EBIT MTD] - [EBIT PM], ABS([EBIT PM])))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: b424f482-9e88-487b-88c8-2a323f285c02
+
+	measure 'EBIT YoY % (MTD)' = IF(NOT ISBLANK([EBIT MTD]), DIVIDE([EBIT MTD] - [EBIT PY MTD], ABS([EBIT PY MTD])))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 0774b629-ea5f-422c-9b17-d41cee1f46b4
+
+	measure 'EBIT YoY % (YTD)' = DIVIDE([EBIT YTD] - [EBIT PY YTD], ABS([EBIT PY YTD]))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: e0f29e90-3238-44c1-842f-3891ce970815
+
+	measure 'Quantity MTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Quantity],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 9aa93c1d-a173-47e6-9769-80c38d44b601
+
+	measure 'Quantity QTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Quantity],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), (QUARTER(_end) - 1) * 3 + 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: ed7805f1-8fcd-47d4-97f2-f11dd3a21f46
+
+	measure 'Quantity YTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Quantity],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: c55a0104-8b5b-4e7e-bca7-0f3c56f80527
+
+	measure 'Quantity PY MTD' =
+			VAR _end = EDATE([Reporting Date], -12)
+			RETURN
+			    CALCULATE(
+			        [Quantity],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: da9bfd93-e77b-4bc2-bbe1-48c5a58ad9ac
+
+	measure 'Quantity PY YTD' =
+			VAR _end = EDATE([Reporting Date], -12)
+			RETURN
+			    CALCULATE(
+			        [Quantity],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: ca1f2230-eea8-40b4-898a-5202efef0b41
+
+	measure 'Quantity PM' =
+			VAR _end = EDATE([Reporting Date], -1)
+			RETURN
+			    CALCULATE(
+			        [Quantity],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), MONTH(_end), 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: be6c61a8-666d-4fca-ac27-7acccdcf661c
+
+	measure 'Quantity MoM %' = IF(NOT ISBLANK([Quantity MTD]), DIVIDE([Quantity MTD] - [Quantity PM], ABS([Quantity PM])))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: e583400d-37fd-4132-8b66-945f43b3e152
+
+	measure 'Quantity YoY % (MTD)' = IF(NOT ISBLANK([Quantity MTD]), DIVIDE([Quantity MTD] - [Quantity PY MTD], ABS([Quantity PY MTD])))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 9378e7b8-5378-4cf6-9fc8-c6f24bfba711
+
+	measure 'Quantity YoY % (YTD)' = DIVIDE([Quantity YTD] - [Quantity PY YTD], ABS([Quantity PY YTD]))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 5c00cf57-f5e0-4193-88bd-22012690d277
+
+	measure 'Gross Margin % YTD' = DIVIDE([Gross Margin YTD], [Net Revenue YTD])
+		formatString: 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 9a076850-80f7-4162-80d3-a710db9ce36b
+
+	measure 'EBIT Margin % YTD' = DIVIDE([EBIT YTD], [Net Revenue YTD])
+		formatString: 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 4121d567-7fb4-4f58-8606-fa41e69e842c
+
+	measure 'Net Revenue Budget YTD' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Net Revenue Budget],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(DimDate[Date], DATE(YEAR(_end), 1, 1), _end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 422664a7-26ce-4705-8601-8618ddf9f2e9
+
+	measure 'Net Revenue Budget FY' =
+			VAR _end = [Reporting Date]
+			RETURN
+			    CALCULATE(
+			        [Net Revenue Budget],
+			        REMOVEFILTERS(DimDate),
+			        DimDate[FiscalYear] = YEAR(_end)
+			    )
+		formatString: #,0
+		displayFolder: 4 Time Intelligence
+		lineageTag: b6404df1-619b-4d40-85dc-67ebfbe2f1f2
+
+	measure 'Net Revenue Var vs Budget YTD' = [Net Revenue YTD] - [Net Revenue Budget YTD]
+		formatString: ▲ #,0;▼ (#,0);● 0
+		displayFolder: 4 Time Intelligence
+		lineageTag: b1775cbb-2c34-4527-8ce7-7c6da2cf36ea
+
+	measure 'Net Revenue Var vs Budget YTD %' = DIVIDE([Net Revenue Var vs Budget YTD], ABS([Net Revenue Budget YTD]))
+		formatString: ▲ +0.0%;▼ -0.0%;● 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: fbabccb4-a1d1-4b18-ac79-7b2fae3214fb
+
+	measure 'Net Revenue FY Budget Achieved %' = DIVIDE([Net Revenue YTD], [Net Revenue Budget FY])
+		formatString: 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: 7ec13eb0-7a68-496d-a004-db022bb5f217
+
+	measure 'Var Act vs Bud % Color' =
+			VAR _v = [Var Act vs Bud %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 6211d904-08f5-4a73-bc70-229c8027def3
+
+	measure 'Var Act vs Bud YTD % Color' =
+			VAR _v = [Var Act vs Bud YTD %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 9daadd85-316f-44d1-b45d-2168e329fe6c
+
+	measure 'Net Revenue Var vs Budget YTD % Color' =
+			VAR _v = [Net Revenue Var vs Budget YTD %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 44415563-0ca1-41e7-9aec-85a28ee7f02f
+
+	measure 'Net Revenue MoM % Color' =
+			VAR _v = [Net Revenue MoM %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: afa5be90-3fbc-454f-adcf-1b0bdd1326e5
+
+	measure 'Net Revenue YoY % (MTD) Color' =
+			VAR _v = [Net Revenue YoY % (MTD)]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 2394e3d7-ac8f-48da-b73f-55532a4180e9
+
+	measure 'Net Revenue YoY % (YTD) Color' =
+			VAR _v = [Net Revenue YoY % (YTD)]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: ffc39983-01de-463d-a479-a8654ca4e461
+
+	measure 'Gross Margin MoM % Color' =
+			VAR _v = [Gross Margin MoM %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 26030b03-b429-484f-b362-5324d13e7783
+
+	measure 'Gross Margin YoY % (MTD) Color' =
+			VAR _v = [Gross Margin YoY % (MTD)]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 2b343575-3d6c-491f-8711-b0f2209e1400
+
+	measure 'Gross Margin YoY % (YTD) Color' =
+			VAR _v = [Gross Margin YoY % (YTD)]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 475e4e68-13da-4529-b2ae-8f527f320f6e
+
+	measure 'EBIT MoM % Color' =
+			VAR _v = [EBIT MoM %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: aa63192e-2919-4949-9374-49f4bb06c1ec
+
+	measure 'EBIT YoY % (MTD) Color' =
+			VAR _v = [EBIT YoY % (MTD)]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 72e67187-90c7-4eaf-aa10-dcb293bea69e
+
+	measure 'EBIT YoY % (YTD) Color' =
+			VAR _v = [EBIT YoY % (YTD)]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 2ac33d97-c911-4d2b-82e0-9e926d2401fc
+
+	measure 'Quantity MoM % Color' =
+			VAR _v = [Quantity MoM %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: cdf027b9-2232-4649-bdf2-9d6eeadd26bc
+
+	measure 'Quantity YoY % (MTD) Color' =
+			VAR _v = [Quantity YoY % (MTD)]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 64c3763d-2904-4e7e-b2d5-298b77fb0285
+
+	measure 'Quantity YoY % (YTD) Color' =
+			VAR _v = [Quantity YoY % (YTD)]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 225f73cf-fb02-4128-bec1-ef11b2806f90
+
+	measure 'Var Act vs Bud Color' =
+			VAR _v = [Var Act vs Bud]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: c7397f1a-799f-4693-8dc9-2c95dba00bc8
+
+	measure 'Var Fcst vs Bud Color' =
+			VAR _v = [Var Fcst vs Bud]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: fb987c9a-3053-40b3-9cef-7733e82d0c0e
+
+	measure 'Net Revenue Var vs Budget YTD Color' =
+			VAR _v = [Net Revenue Var vs Budget YTD]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 5ce7b5f6-1c5e-45cd-9c31-5b9382a4a3e2
+
+	measure 'EBIT Color' =
+			VAR _v = [EBIT]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 50042252-2d64-4332-98d3-580ce7f9c700
+
+	measure 'EBIT YTD Color' =
+			VAR _v = [EBIT YTD]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: aed68925-3b2f-4ae6-aa08-f58f24e51bd2
+
+	measure 'EBIT MTD Color' =
+			VAR _v = [EBIT MTD]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_v), "#6A6D70",
+			        _v > 0, "#107E3E",
+			        _v < 0, "#BB0000",
+			        "#6A6D70"
+			    )
+		displayFolder: 5 Indicators
+		lineageTag: 5e0344cc-fc8e-4c6e-a65d-7c06ca978709
 
 	column VersionID
 		dataType: string
@@ -105,11 +782,13 @@ table FactFinance
 
 	column Date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: d67e688c-34f0-4f0e-a53a-e9c8b768fe54
 		summarizeBy: none
 		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column RACCT
 		dataType: string
@@ -201,3 +880,4 @@ table FactFinance
 				    Typed = Table.TransformColumnTypes(Promoted, {{"VersionID", type text}, {"Date", type date}, {"RACCT", type text}, {"RBUKRS", type text}, {"PRCTR", type text}, {"RCNTR", type text}, {"MATNR", type text}, {"KUNNR", type text}, {"MSL_Quantity", type number}, {"HSL_AmountLC", type number}, {"KSL_AmountGC", type number}, {"RHCUR", type text}, {"RKCUR", type text}, {"BELNR", type text}}, "en-US")
 				in
 				    Typed
+
