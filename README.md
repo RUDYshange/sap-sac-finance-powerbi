@@ -15,6 +15,7 @@ The data is synthetic, for the demo company "Global Bike". It covers FY2025–FY
 | **P&L Overview** | KPI tiles (Net Revenue, Gross Margin %, EBIT, EBIT Margin %, YTD variance), Net Revenue Actual vs Budget with GM %, a P&L bridge to EBIT, and a P&L matrix by account |
 | **Plan vs Actual** | EBIT by company code, an Actual / Budget / Forecast trend, OPEX by cost center, and EBIT by version and quarter |
 | **Product & Customer** | Revenue and margin by product group and customer group, with material and customer tables |
+| **Time Intelligence** | MTD, QTD and YTD KPI tiles as of the last closed month, prior-year and budget comparisons with green ▲ / red ▼ gain-loss indicators, a cumulative YTD vs prior year and budget chart, and a monthly MTD / MoM / YoY matrix |
 
 | Plan vs Actual | Product & Customer |
 |---|---|
@@ -24,6 +25,7 @@ The data is synthetic, for the demo company "Global Bike". It covers FY2025–FY
 - **SAP finance data modelling:** a star schema built on ACDOCA fields (RACCT, RBUKRS, PRCTR, RCNTR, MATNR, KUNNR), with local currency (HSL), group currency (KSL) and quantity (MSL).
 - **SAC planning concepts:** Version (Actual / Budget / Forecast), an Account dimension with `accType` sign handling and a parent-child hierarchy (PL_TOTAL → REV / COGS / OPEX → GL account), and a flat-file export in SAC import format.
 - **DAX:** version measures, Actual vs Budget variance (absolute and %), a YTD variance limited to closed periods, and Gross Margin %, EBIT and EBIT Margin %.
+- **Time intelligence:** MTD, QTD, YTD, prior month, prior year, MoM % and YoY % for Net Revenue, Gross Margin, EBIT and Quantity, anchored to the last closed period in the current selection. Growth and variance measures carry ▲ / ▼ format strings, and colour measures drive green / red conditional formatting.
 - **Multi-currency:** four company codes (DE EUR, US USD, ZA ZAR, GB GBP), translated to EUR.
 - **Power BI as code:** the project is saved as PBIP / TMDL, so changes show up as readable diffs in git, with a parameterised data source.
 - **Report design:** a custom Fiori-inspired JSON theme, a shell-bar header, a filter bar and a tile layout.
