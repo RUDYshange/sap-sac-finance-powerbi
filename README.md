@@ -5,6 +5,8 @@ A Power BI project (PBIP / TMDL) that models financial data the way **SAP S/4HAN
 The data is synthetic, for the demo company "Global Bike". It covers FY2025–FY2026: Actuals run to Nov 2026, Budget covers both years and Forecast covers 2026.
 
 ![P&L Overview](docs/screenshots/pl-overview.png)
+[SAP_SAC_Finance.pdf](https://github.com/user-attachments/files/36201171/SAP_SAC_Finance.pdf)
+
 
 ## What it shows
 | Page | Content |
